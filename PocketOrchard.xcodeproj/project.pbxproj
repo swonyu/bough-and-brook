@@ -1,0 +1,492 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		04E094D70A15374863F642F0 /* OrchardRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = C273D2BC922559B6EFEBCD5A /* OrchardRoot.swift */; };
+		0B6C6F04CB7A6881AB0C7BDB /* OrchardEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D90FDB50AE876D597CE2AE3D /* OrchardEngine.swift */; };
+		2C3C4CB723615ACCAD331619 /* GardenArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15A470403DEB2AA2025E7461 /* GardenArt.swift */; };
+		2F4904F3AA9267D718850445 /* GardenUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E1A844ABC48F72534F05193 /* GardenUITests.swift */; };
+		416693383892839F5A99F7E0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AD8557880EC4B2C4E65747CF /* Assets.xcassets */; };
+		417E98C651E26A3265674073 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D539491DEF540EEA312409D0 /* PrivacyInfo.xcprivacy */; };
+		453530BA431F56791F84DD9E /* PlayGarden.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20CFB3C05BEC70FDCA1D8D36 /* PlayGarden.swift */; };
+		7164BF8B8A5DE2A897130B2B /* OrchardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81FF56AB8B67AD763C55FA13 /* OrchardStore.swift */; };
+		F33E1066566C4F4370F0FE9C /* LevelCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 379F2294627804DDDC55F0AD /* LevelCatalog.swift */; };
+		90DB221F6EFF816252C59040 /* GardenPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDC77432D1840DD03799B3D9 /* GardenPersistence.swift */; };
+		5B9899985202ED6353C412DE /* RewardedBonus.swift in Sources */ = {isa = PBXBuildFile; fileRef = F54C8EDE325491574246CEB0 /* RewardedBonus.swift */; };
+		5C211DA93673B9EFF0DD1411 /* RewardedPreviewStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AF5790E964151DE28226911 /* RewardedPreviewStore.swift */; };
+		F0F2C7E9A26C0A88864712B4 /* RewardedPreviewGarden.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6CCE7FCE9D55E949C940A6F /* RewardedPreviewGarden.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		858A14726EDB2763DC987EAF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CA010B53F48AEB5B5EA3A9CA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1049BAC338AF5BD962258A07;
+			remoteInfo = PocketOrchard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		15A470403DEB2AA2025E7461 /* GardenArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GardenArt.swift; sourceTree = "<group>"; };
+		20CFB3C05BEC70FDCA1D8D36 /* PlayGarden.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayGarden.swift; sourceTree = "<group>"; };
+		2E1A844ABC48F72534F05193 /* GardenUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GardenUITests.swift; sourceTree = "<group>"; };
+		379F2294627804DDDC55F0AD /* LevelCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelCatalog.swift; sourceTree = "<group>"; };
+		81FF56AB8B67AD763C55FA13 /* OrchardStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrchardStore.swift; sourceTree = "<group>"; };
+		9EC4981D6A92C3849A2A902D /* PocketOrchard.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PocketOrchard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AD8557880EC4B2C4E65747CF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C273D2BC922559B6EFEBCD5A /* OrchardRoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrchardRoot.swift; sourceTree = "<group>"; };
+		D539491DEF540EEA312409D0 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		D90FDB50AE876D597CE2AE3D /* OrchardEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrchardEngine.swift; sourceTree = "<group>"; };
+		F6F34C7929D9EAE0FB22ED72 /* PocketOrchardUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PocketOrchardUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CDC77432D1840DD03799B3D9 /* GardenPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GardenPersistence.swift; sourceTree = "<group>"; };
+		F54C8EDE325491574246CEB0 /* RewardedBonus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewardedBonus.swift; sourceTree = "<group>"; };
+		5AF5790E964151DE28226911 /* RewardedPreviewStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewardedPreviewStore.swift; sourceTree = "<group>"; };
+		A6CCE7FCE9D55E949C940A6F /* RewardedPreviewGarden.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewardedPreviewGarden.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1221FDCD30A9274BF5BB1F76 = {
+			isa = PBXGroup;
+			children = (
+				4BCC1DD71D59A9E32EA836A2 /* App */,
+				58E57AB764B1B07F271C441C /* Core */,
+				296489A28CD239FA9D8F9118 /* Resources */,
+				C48F341CBF4419C4B4F055C6 /* UI */,
+				A666A6B229FD4EA008474FF0 /* UITests */,
+				4FDDEC102A6571F69CFACDDC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		296489A28CD239FA9D8F9118 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AD8557880EC4B2C4E65747CF /* Assets.xcassets */,
+				D539491DEF540EEA312409D0 /* PrivacyInfo.xcprivacy */,
+			);
+			name = Resources;
+			path = PocketOrchard/Resources;
+			sourceTree = "<group>";
+		};
+		4BCC1DD71D59A9E32EA836A2 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				5AF5790E964151DE28226911 /* RewardedPreviewStore.swift */,
+				81FF56AB8B67AD763C55FA13 /* OrchardStore.swift */,
+			);
+			name = App;
+			path = PocketOrchard/App;
+			sourceTree = "<group>";
+		};
+		4FDDEC102A6571F69CFACDDC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9EC4981D6A92C3849A2A902D /* PocketOrchard.app */,
+				F6F34C7929D9EAE0FB22ED72 /* PocketOrchardUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		58E57AB764B1B07F271C441C /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				F54C8EDE325491574246CEB0 /* RewardedBonus.swift */,
+				CDC77432D1840DD03799B3D9 /* GardenPersistence.swift */,
+				379F2294627804DDDC55F0AD /* LevelCatalog.swift */,
+				D90FDB50AE876D597CE2AE3D /* OrchardEngine.swift */,
+			);
+			name = Core;
+			path = PocketOrchard/Core;
+			sourceTree = "<group>";
+		};
+		A666A6B229FD4EA008474FF0 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				2E1A844ABC48F72534F05193 /* GardenUITests.swift */,
+			);
+			name = UITests;
+			path = PocketOrchard/UITests;
+			sourceTree = "<group>";
+		};
+		C48F341CBF4419C4B4F055C6 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				A6CCE7FCE9D55E949C940A6F /* RewardedPreviewGarden.swift */,
+				15A470403DEB2AA2025E7461 /* GardenArt.swift */,
+				C273D2BC922559B6EFEBCD5A /* OrchardRoot.swift */,
+				20CFB3C05BEC70FDCA1D8D36 /* PlayGarden.swift */,
+			);
+			name = UI;
+			path = PocketOrchard/UI;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1049BAC338AF5BD962258A07 /* PocketOrchard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A6F0C97D3904D10A8D244503 /* Build configuration list for PBXNativeTarget "PocketOrchard" */;
+			buildPhases = (
+				BDD6F679C0BEEAF8058F2EED /* Sources */,
+				B3ABDAC6CDB13CA2C4D34490 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PocketOrchard;
+			packageProductDependencies = (
+			);
+			productName = PocketOrchard;
+			productReference = 9EC4981D6A92C3849A2A902D /* PocketOrchard.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5A2CF75EBD7100810CD14F41 /* PocketOrchardUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3464F05264D4C1EE897855CD /* Build configuration list for PBXNativeTarget "PocketOrchardUITests" */;
+			buildPhases = (
+				2D4594A1EDE803CC8CEE70DD /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A42EE7EB41296B7ED4CB6325 /* PBXTargetDependency */,
+			);
+			name = PocketOrchardUITests;
+			packageProductDependencies = (
+			);
+			productName = PocketOrchardUITests;
+			productReference = F6F34C7929D9EAE0FB22ED72 /* PocketOrchardUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CA010B53F48AEB5B5EA3A9CA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					1049BAC338AF5BD962258A07 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					5A2CF75EBD7100810CD14F41 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+						TestTargetID = 1049BAC338AF5BD962258A07;
+					};
+				};
+			};
+			buildConfigurationList = E2FDB875E1DA1303556C96DF /* Build configuration list for PBXProject "PocketOrchard" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1221FDCD30A9274BF5BB1F76;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 4FDDEC102A6571F69CFACDDC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1049BAC338AF5BD962258A07 /* PocketOrchard */,
+				5A2CF75EBD7100810CD14F41 /* PocketOrchardUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B3ABDAC6CDB13CA2C4D34490 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				416693383892839F5A99F7E0 /* Assets.xcassets in Resources */,
+				417E98C651E26A3265674073 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2D4594A1EDE803CC8CEE70DD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2F4904F3AA9267D718850445 /* GardenUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BDD6F679C0BEEAF8058F2EED /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0F2C7E9A26C0A88864712B4 /* RewardedPreviewGarden.swift in Sources */,
+				5C211DA93673B9EFF0DD1411 /* RewardedPreviewStore.swift in Sources */,
+				5B9899985202ED6353C412DE /* RewardedBonus.swift in Sources */,
+				2C3C4CB723615ACCAD331619 /* GardenArt.swift in Sources */,
+				90DB221F6EFF816252C59040 /* GardenPersistence.swift in Sources */,
+				F33E1066566C4F4370F0FE9C /* LevelCatalog.swift in Sources */,
+				0B6C6F04CB7A6881AB0C7BDB /* OrchardEngine.swift in Sources */,
+				04E094D70A15374863F642F0 /* OrchardRoot.swift in Sources */,
+				7164BF8B8A5DE2A897130B2B /* OrchardStore.swift in Sources */,
+				453530BA431F56791F84DD9E /* PlayGarden.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A42EE7EB41296B7ED4CB6325 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1049BAC338AF5BD962258A07 /* PocketOrchard */;
+			targetProxy = 858A14726EDB2763DC987EAF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2C60834C70825F9D85850518 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.saleh.games.boughandbrook.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = PocketOrchard;
+			};
+			name = Debug;
+		};
+		44492164C6A8DCCBA7AEA672 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		4F8B78DF9D56DAD673350639 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PocketOrchard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.saleh.games.boughandbrook;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		6160557535FF070F3CFEFADE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.saleh.games.boughandbrook.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = PocketOrchard;
+			};
+			name = Release;
+		};
+		D4A743337C13AA38FED8572D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F920ED8A6F101FFD6ED1745D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PocketOrchard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.saleh.games.boughandbrook;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3464F05264D4C1EE897855CD /* Build configuration list for PBXNativeTarget "PocketOrchardUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2C60834C70825F9D85850518 /* Debug */,
+				6160557535FF070F3CFEFADE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A6F0C97D3904D10A8D244503 /* Build configuration list for PBXNativeTarget "PocketOrchard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F920ED8A6F101FFD6ED1745D /* Debug */,
+				4F8B78DF9D56DAD673350639 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E2FDB875E1DA1303556C96DF /* Build configuration list for PBXProject "PocketOrchard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D4A743337C13AA38FED8572D /* Debug */,
+				44492164C6A8DCCBA7AEA672 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = CA010B53F48AEB5B5EA3A9CA /* Project object */;
+}
