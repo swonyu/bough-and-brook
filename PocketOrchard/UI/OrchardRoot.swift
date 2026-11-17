@@ -61,8 +61,14 @@ struct OrchardRoot: View {
                     welcomeRow("sun.max", "Help trees thrive", "Every fruit tree needs nearby sunlight and a path to water.")
                     welcomeRow("basket", "Find your own rhythm", "Reach the harvest goal. Undo freely. There is no clock.")
                 }.gardenCard()
+                SaveNoticeGarden()
+                if store.saveNotice != nil {
+                    Button("Open garden settings") { settings = true }
+                        .font(.headline).frame(minHeight: 44)
+                        .accessibilityIdentifier("welcome-recovery-settings")
+                }
                 Button("Plant my first orchard") {
-                    store.welcomed = true; store.start(LevelCatalog.levels[0]); playing = true
+                    if store.start(LevelCatalog.levels[0]) { playing = true }
                 }.buttonStyle(GardenButtonStyle()).accessibilityIdentifier("begin")
                 Text("24 garden puzzles · endless seeded orchards").font(.footnote).foregroundStyle(Garden.muted)
             }.padding(24).frame(maxWidth: 580).frame(maxWidth: .infinity)
@@ -89,13 +95,14 @@ struct OrchardRoot: View {
                     Text("Small plots. Lovely possibilities.").font(.subheadline).foregroundStyle(Garden.muted)
                 }
                 OrchardLandscape(compact: true).background(Garden.paper, in: RoundedRectangle(cornerRadius: 26))
+                SaveNoticeGarden()
                 VStack(spacing: 12) {
                     if let game = store.game, !game.finished {
                         Button { playing = true } label: {
                             HStack { Image(systemName: "play.fill"); Text("Continue \(game.level.title)"); Spacer(); Image(systemName: "arrow.right") }
                         }.buttonStyle(GardenButtonStyle()).accessibilityIdentifier("continue")
                     } else {
-                        Button { store.start(store.nextLevel); playing = true } label: { HStack { Text(store.completed == 24 ? "Visit the first orchard" : "Grow the next orchard"); Spacer(); Image(systemName: "arrow.right") } }
+                        Button { performStart(store.nextLevel) } label: { HStack { Text(store.completed == 24 ? "Visit the first orchard" : "Grow the next orchard"); Spacer(); Image(systemName: "arrow.right") } }
                             .buttonStyle(GardenButtonStyle()).accessibilityIdentifier("next-orchard")
                     }
                     HStack { Label("\(store.completed) / 24 harvested", systemImage: "basket"); Spacer(); Label("\(store.totalStars) / 72", systemImage: "star.fill") }
@@ -136,7 +143,7 @@ struct OrchardRoot: View {
                     }
                     Button("Surprise me") { seedText = String(store.nextSeed); startSeed() }.font(.subheadline).frame(minHeight: 44)
                 }.gardenCard()
-                Text("Made for quiet moments. Offline play, with your garden saved locally.").font(.footnote).foregroundStyle(Garden.muted).frame(maxWidth: .infinity).multilineTextAlignment(.center)
+                Text("Made for quiet moments. Play offline and keep your garden on this iPhone.").font(.footnote).foregroundStyle(Garden.muted).frame(maxWidth: .infinity).multilineTextAlignment(.center)
             }.padding(24).frame(maxWidth: 580).frame(maxWidth: .infinity)
         }.foregroundStyle(Garden.ink)
     }
@@ -178,9 +185,7 @@ struct OrchardRoot: View {
         else { performStart(level) }
     }
     private func performStart(_ level: Level) {
-        store.start(level)
-        if level.id.hasPrefix("seed-"), let seed = UInt64(level.id.dropFirst(5)) { store.nextSeed = seed &+ 1; store.persist() }
-        playing = true
+        if store.start(level) { playing = true }
     }
 }
 
@@ -197,7 +202,11 @@ struct SettingsGarden: View {
                     Toggle("Reduce garden motion", isOn: $store.settings.reduceMotion).accessibilityIdentifier("motion-toggle")
                     Text("Your iPhone’s Reduce Motion setting is also respected.").font(.footnote)
                 }
-                Section("Your orchard") { Text("Progress is saved automatically on this iPhone after every move. No internet connection is needed."); Text("\(store.completed) of 24 orchards harvested · \(store.totalStars) stars") }
+                Section("Your orchard") {
+                    SaveNoticeGarden()
+                    Text("Progress is saved automatically after every move. If a save fails, a notice stays visible until saving works again. No internet connection is needed.")
+                    Text("\(store.completed) of 24 orchards harvested · \(store.totalStars) stars")
+                }
                 Section("Privacy") {
                     Text("Every orchard is playable offline. Your settings and garden progress stay on this iPhone. This version has no advertising, accounts, analytics, purchases, or network services.")
                     Text("Your iPhone’s system backup settings may include app data. Reset all local progress to remove your saved planting, harvest results, preferences, and recovery save from this app.")
@@ -220,10 +229,31 @@ struct SettingsGarden: View {
             }.navigationTitle("Garden settings").toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { store.persist(); dismiss() } } }
                 .onDisappear { store.persist() }
                 .alert("Reset your whole garden?", isPresented: $confirmReset) {
-                    Button("Reset all progress", role: .destructive) { store.resetAllProgress(); dismiss() }
+                    Button("Reset all progress", role: .destructive) { if store.resetAllProgress() { dismiss() } }
                     Button("Cancel", role: .cancel) { }
                 } message: { Text("This removes your saved planting, harvest stars, preferences, and any recovery save from this app. It cannot be undone.") }
         }.tint(Garden.ink)
+    }
+}
+
+struct SaveNoticeGarden: View {
+    @EnvironmentObject private var store: OrchardStore
+    var body: some View {
+        if let notice = store.saveNotice {
+            VStack(alignment: .leading, spacing: 8) {
+                Label("Save needs attention", systemImage: "exclamationmark.triangle").font(.headline)
+                Text(notice).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+                if store.canRetrySaving {
+                    Button("Try saving again") { store.persist() }
+                        .font(.headline).frame(minHeight: 44)
+                        .accessibilityIdentifier("retry-save")
+                }
+            }.frame(maxWidth: .infinity, alignment: .leading)
+                .foregroundStyle(Garden.ink).padding(14)
+                .background(Garden.paper, in: RoundedRectangle(cornerRadius: 16))
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("save-notice")
+        }
     }
 }
 

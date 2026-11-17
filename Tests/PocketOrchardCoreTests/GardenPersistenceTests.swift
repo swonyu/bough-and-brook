@@ -3,6 +3,24 @@ import XCTest
 @testable import PocketOrchardCore
 
 final class GardenPersistenceTests: XCTestCase {
+    private final class FailingDefaults: UserDefaults, @unchecked Sendable {
+        var rejectedWrites: Set<String> = []
+        var rejectedRemovals: Set<String> = []
+        override func set(_ value: Any?, forKey defaultName: String) {
+            if !rejectedWrites.contains(defaultName) { super.set(value, forKey: defaultName) }
+        }
+        override func removeObject(forKey defaultName: String) {
+            if !rejectedRemovals.contains(defaultName) { super.removeObject(forKey: defaultName) }
+        }
+    }
+
+    private func withFailingStorage(_ body: (FailingDefaults, GardenSaveStorage) throws -> Void) rethrows {
+        let suite = "local.saleh.boughandbrook.failures." + UUID().uuidString
+        let defaults = FailingDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        try body(defaults, GardenSaveStorage(defaults: defaults))
+    }
+
     private func exampleSave(finished: Bool = false) -> GardenSave {
         let level = LevelCatalog.campaign[0]
         var game = GameState(level: level)
@@ -223,6 +241,162 @@ final class GardenPersistenceTests: XCTestCase {
             try storage.save(save)
             let relaunched = GardenSaveStorage(defaults: defaults)
             XCTAssertEqual(relaunched.load(), .loaded(save))
+        }
+    }
+
+    func testDroppedSaveIsReportedAndRetryPreservesTheLastVerifiedGarden() throws {
+        try withFailingStorage { defaults, storage in
+            let key = GardenSaveStorage.defaultKey
+            let first = exampleSave()
+            try storage.save(first)
+            var next = first
+            next.nextSeed = 101
+            defaults.rejectedWrites = [key]
+            XCTAssertThrowsError(try storage.save(next))
+            XCTAssertEqual(storage.load(), .loaded(first))
+            defaults.rejectedWrites = []
+            try storage.save(next)
+            XCTAssertEqual(GardenSaveStorage(defaults: defaults).load(), .loaded(next))
+        }
+    }
+
+    func testRejectedRecoveryCopyNeverAllowsTheOnlyOriginalToBeReplaced() throws {
+        try withFailingStorage { defaults, storage in
+            let key = GardenSaveStorage.defaultKey
+            let original = Data("only remaining orchard".utf8)
+            defaults.set(original, forKey: key)
+            defaults.rejectedWrites = [key + ".recovery"]
+            XCTAssertEqual(storage.load(), .recoveryRequired)
+            XCTAssertThrowsError(try storage.startNewOrchard(exampleSave()))
+            XCTAssertTrue(storage.recoveryPending)
+            XCTAssertEqual(defaults.data(forKey: key), original)
+            XCTAssertNil(defaults.object(forKey: key + ".recovery"))
+            defaults.rejectedWrites = []
+            try storage.startNewOrchard(exampleSave())
+            XCTAssertEqual(defaults.data(forKey: key + ".recovery"), original)
+            XCTAssertEqual(storage.load(), .loaded(exampleSave()))
+        }
+    }
+
+    func testDroppedNewOrchardWriteKeepsRecoveryPendingAndOriginalBytes() throws {
+        try withFailingStorage { defaults, storage in
+            let key = GardenSaveStorage.defaultKey
+            let original = Data("protected original".utf8)
+            defaults.set(original, forKey: key)
+            XCTAssertEqual(storage.load(), .recoveryRequired)
+            defaults.rejectedWrites = [key]
+            XCTAssertThrowsError(try storage.startNewOrchard(exampleSave()))
+            XCTAssertTrue(storage.recoveryPending)
+            XCTAssertEqual(defaults.data(forKey: key), original)
+            XCTAssertEqual(defaults.data(forKey: key + ".recovery"), original)
+        }
+    }
+
+    func testOlderSessionCannotOverwriteARecentlySavedOrchard() throws {
+        try withStorage { defaults, older in
+            let first = exampleSave()
+            try older.save(first)
+            let newer = GardenSaveStorage(defaults: defaults)
+            XCTAssertEqual(newer.load(), .loaded(first))
+            var later = first
+            later.nextSeed = 600
+            try newer.save(later)
+            XCTAssertThrowsError(try older.save(first))
+            XCTAssertThrowsError(try older.startNewOrchard(first))
+            XCTAssertEqual(newer.load(), .loaded(later))
+        }
+    }
+
+    func testSaveRestoredAfterEmptyLoadIsNotOverwritten() throws {
+        try withStorage { defaults, storage in
+            XCTAssertEqual(storage.load(), .empty)
+            let restored = exampleSave()
+            let bytes = try GardenSaveCodec.encode(restored)
+            defaults.set(bytes, forKey: GardenSaveStorage.defaultKey)
+            XCTAssertThrowsError(try storage.save(GardenSave()))
+            XCTAssertThrowsError(try storage.startNewOrchard(GardenSave()))
+            XCTAssertEqual(defaults.data(forKey: GardenSaveStorage.defaultKey), bytes)
+        }
+    }
+
+    func testRemovedSaveIsNotResurrectedByAnOlderSession() throws {
+        try withStorage { defaults, storage in
+            try storage.save(exampleSave())
+            defaults.removeObject(forKey: GardenSaveStorage.defaultKey)
+            XCTAssertThrowsError(try storage.save(exampleSave()))
+            XCTAssertNil(defaults.object(forKey: GardenSaveStorage.defaultKey))
+        }
+    }
+
+    func testRejectedResetDoesNotAllowRoutineSavingToReplaceTheRetainedOriginal() throws {
+        try withFailingStorage { defaults, storage in
+            let key = GardenSaveStorage.defaultKey
+            let original = Data("retained recovery".utf8)
+            defaults.set(original, forKey: key)
+            XCTAssertEqual(storage.load(), .recoveryRequired)
+            defaults.rejectedRemovals = [key, key + ".recovery"]
+            XCTAssertFalse(storage.reset())
+            XCTAssertTrue(storage.recoveryPending)
+            XCTAssertThrowsError(try storage.save(exampleSave()))
+            XCTAssertEqual(defaults.data(forKey: key), original)
+            defaults.rejectedRemovals = []
+            XCTAssertTrue(storage.reset())
+            XCTAssertEqual(storage.load(), .empty)
+            XCTAssertNil(defaults.object(forKey: key + ".recovery"))
+        }
+    }
+
+    func testEveryDistinctDamagedOriginalIsProtectedBeforeReplacement() throws {
+        try withStorage { defaults, storage in
+            let key = GardenSaveStorage.defaultKey
+            let first = Data("first unique original".utf8)
+            let second = Data("second unique original".utf8)
+            defaults.set(first, forKey: key)
+            XCTAssertEqual(storage.load(), .recoveryRequired)
+            try storage.startNewOrchard(exampleSave())
+            defaults.set(second, forKey: key)
+            let reopened = GardenSaveStorage(defaults: defaults)
+            XCTAssertEqual(reopened.load(), .recoveryRequired)
+            try reopened.startNewOrchard(exampleSave())
+            let copies = defaults.dictionaryRepresentation().filter { $0.key.hasPrefix(key + ".recovery") }.values
+            XCTAssertTrue(copies.contains { ($0 as? Data) == first })
+            XCTAssertTrue(copies.contains { ($0 as? Data) == second })
+            XCTAssertEqual(copies.count, 2)
+        }
+    }
+
+    func testFullRecoveryStorageBlocksReplacementAndResetRemovesAllCopies() throws {
+        try withStorage { defaults, _ in
+            let key = GardenSaveStorage.defaultKey
+            for index in 0..<GardenSaveStorage.maximumRecoveryCopies {
+                defaults.set(Data("damaged \(index)".utf8), forKey: key)
+                let storage = GardenSaveStorage(defaults: defaults)
+                XCTAssertEqual(storage.load(), .recoveryRequired)
+                try storage.startNewOrchard(exampleSave())
+            }
+            let lastOriginal = Data("one more original".utf8)
+            defaults.set(lastOriginal, forKey: key)
+            let blocked = GardenSaveStorage(defaults: defaults)
+            XCTAssertEqual(blocked.load(), .recoveryRequired)
+            XCTAssertThrowsError(try blocked.startNewOrchard(exampleSave()))
+            XCTAssertEqual(defaults.data(forKey: key), lastOriginal)
+            XCTAssertEqual(defaults.dictionaryRepresentation().keys.filter { $0.hasPrefix(key + ".recovery") }.count,
+                           GardenSaveStorage.maximumRecoveryCopies)
+            XCTAssertTrue(blocked.reset())
+            XCTAssertFalse(defaults.dictionaryRepresentation().keys.contains { $0.hasPrefix(key) })
+            try blocked.startNewOrchard(exampleSave())
+        }
+    }
+
+    func testRepeatedLoadsReuseVerifiedRecoveryAndPreserveWrongStorageTypes() throws {
+        try withStorage { defaults, storage in
+            let key = GardenSaveStorage.defaultKey
+            let original = "unexpected string value"
+            defaults.set(original, forKey: key)
+            for _ in 0..<12 { XCTAssertEqual(storage.load(), .recoveryRequired) }
+            XCTAssertEqual(defaults.dictionaryRepresentation().keys.filter { $0.hasPrefix(key + ".recovery") }.count, 1)
+            try storage.startNewOrchard(exampleSave())
+            XCTAssertEqual(defaults.string(forKey: key + ".recovery"), original)
         }
     }
 }

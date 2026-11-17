@@ -36,6 +36,9 @@ public enum GardenPersistenceError: Error, Equatable {
     case invalidGame
     case invalidStorageType
     case recoveryPending
+    case writeFailed
+    case recoveryCopyFailed
+    case storageChanged
 }
 
 public enum GardenSaveCodec {
@@ -101,17 +104,28 @@ public enum GardenLoadResult: Equatable {
 /// It never overwrites an unresolved primary save during routine persistence.
 public final class GardenSaveStorage {
     public static let defaultKey = "bough-and-brook.save.v1"
+    public static let maximumRecoveryCopies = 8
     private let defaults: UserDefaults
     private let key: String
     public private(set) var recoveryPending = false
     private var recoveryKey: String { key + ".recovery" }
+    private var recoveryKeys: [String] {
+        (0..<Self.maximumRecoveryCopies).map { $0 == 0 ? recoveryKey : recoveryKey + ".\($0 + 1)" }
+    }
+    private var observedPrimary: Any?
+    private var hasLoaded = false
+    public var requiresReload: Bool {
+        hasLoaded && !valuesMatch(defaults.object(forKey: key), observedPrimary)
+    }
 
     public init(defaults: UserDefaults, key: String = GardenSaveStorage.defaultKey) {
         self.defaults = defaults; self.key = key
     }
 
     public func load() -> GardenLoadResult {
-        guard let original = defaults.object(forKey: key) else {
+        observedPrimary = defaults.object(forKey: key)
+        hasLoaded = true
+        guard let original = observedPrimary else {
             recoveryPending = false
             return .empty
         }
@@ -123,32 +137,81 @@ public final class GardenSaveStorage {
             recoveryPending = false
             return .loaded(save)
         } catch {
-            // Keep the first recovery copy until the player explicitly resets.
-            // A later bad save must not silently replace the retained original.
-            if defaults.object(forKey: recoveryKey) == nil {
-                defaults.set(original, forKey: recoveryKey)
-            }
+            // Preserve every distinct damaged original within a fixed bound.
+            // If no verified slot is available, the primary remains protected
+            // and an explicit replacement will fail instead of discarding it.
+            try? preserveRecoveryCopy(original)
             recoveryPending = true
             return .recoveryRequired
         }
     }
 
     public func save(_ save: GardenSave) throws {
+        if !hasLoaded { _ = load() }
         guard !recoveryPending else { throw GardenPersistenceError.recoveryPending }
-        defaults.set(try GardenSaveCodec.encode(save), forKey: key)
+        let data = try GardenSaveCodec.encode(save)
+        try requireUnchangedPrimary()
+        try writeVerified(data)
     }
 
     /// Only a deliberate new-orchard action may replace an unresolved primary.
     /// Encode first so a bad replacement leaves both original copies intact.
     public func startNewOrchard(_ save: GardenSave) throws {
         let data = try GardenSaveCodec.encode(save)
-        defaults.set(data, forKey: key)
+        if !hasLoaded { _ = load() }
+        try requireUnchangedPrimary()
+        if recoveryPending, let original = observedPrimary {
+            try preserveRecoveryCopy(original)
+        }
+        try writeVerified(data)
         recoveryPending = false
     }
 
-    public func reset() {
+    @discardableResult public func reset() -> Bool {
+        if !hasLoaded { _ = load() }
+        guard valuesMatch(defaults.object(forKey: key), observedPrimary) else { return false }
         defaults.removeObject(forKey: key)
-        defaults.removeObject(forKey: recoveryKey)
-        recoveryPending = false
+        for recovery in recoveryKeys { defaults.removeObject(forKey: recovery) }
+        observedPrimary = defaults.object(forKey: key)
+        let cleared = observedPrimary == nil && recoveryKeys.allSatisfy { defaults.object(forKey: $0) == nil }
+        recoveryPending = !cleared
+        return cleared
+    }
+
+    private func requireUnchangedPrimary() throws {
+        // Detect a save restored, removed or replaced since this session last
+        // loaded/wrote it. This guard does not claim cross-process atomicity.
+        guard valuesMatch(defaults.object(forKey: key), observedPrimary) else {
+            throw GardenPersistenceError.storageChanged
+        }
+    }
+
+    private func preserveRecoveryCopy(_ original: Any) throws {
+        if recoveryKeys.contains(where: { valuesMatch(defaults.object(forKey: $0), original) }) { return }
+        guard let available = recoveryKeys.first(where: { defaults.object(forKey: $0) == nil }) else {
+            throw GardenPersistenceError.recoveryCopyFailed
+        }
+        defaults.set(original, forKey: available)
+        guard valuesMatch(defaults.object(forKey: available), original) else {
+            throw GardenPersistenceError.recoveryCopyFailed
+        }
+    }
+
+    private func writeVerified(_ data: Data) throws {
+        defaults.set(data, forKey: key)
+        guard defaults.data(forKey: key) == data else {
+            throw GardenPersistenceError.writeFailed
+        }
+        // Readback confirms the adapter accepted these bytes, not physical
+        // durability after a power loss. Keep device lifecycle QA separate.
+        observedPrimary = data
+    }
+
+    private func valuesMatch(_ first: Any?, _ second: Any?) -> Bool {
+        switch (first, second) {
+        case (nil, nil): return true
+        case (let first as NSObject, let second as NSObject): return first.isEqual(second)
+        default: return false
+        }
     }
 }

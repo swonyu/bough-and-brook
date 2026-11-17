@@ -1,5 +1,8 @@
 #if DEBUG
 import SwiftUI
+#if SWIFT_PACKAGE
+import PocketOrchardCore
+#endif
 
 /// Local development harness only. No SDK, advertising identifiers or networking.
 /// Production has neither this type nor the launch-argument entry point.

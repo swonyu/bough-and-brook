@@ -84,6 +84,7 @@ struct PlayGarden: View {
             ScrollView {
                 VStack(spacing: compact ? 8 : 16) {
                     heading(compact: compact).id("garden-heading")
+                    SaveNoticeGarden()
                     scoreCard(compact: compact, stackedLegend: !showBoard || typeSize > .large)
                     if showBoard {
                         board.frame(maxWidth: boardSide ?? .infinity).frame(maxWidth: .infinity).id("garden-board")
@@ -417,9 +418,17 @@ struct PlayGarden: View {
             Text("A lovely harvest.").font(.system(.title, design: .serif, weight: .bold))
             Text("\(game.harvest.productiveTrees) happy trees. \(game.harvest.score) fruit.\nA little care goes a long way.").font(.body).multilineTextAlignment(.center).foregroundStyle(Garden.muted)
             if let i = LevelCatalog.levels.firstIndex(where: { $0.id == game.level.id }), i + 1 < LevelCatalog.levels.count {
-                Button("Next orchard") { store.start(LevelCatalog.levels[i + 1]); anchor = nil; message = "A new patch of possibility. Tap a square to begin." }.buttonStyle(GardenButtonStyle()).accessibilityIdentifier("next-level")
+                Button("Next orchard") {
+                    if store.start(LevelCatalog.levels[i + 1]) {
+                        anchor = nil; message = "A new patch of possibility. Tap a square to begin."
+                    }
+                }.buttonStyle(GardenButtonStyle()).accessibilityIdentifier("next-level")
             } else if game.level.id.hasPrefix("seed") {
-                Button("Another wandering orchard") { store.start(LevelCatalog.seeded(seed: store.nextSeed)); store.nextSeed &+= 1; store.persist(); anchor = nil; message = "A new patch of possibility." }.buttonStyle(GardenButtonStyle())
+                Button("Another wandering orchard") {
+                    if store.start(LevelCatalog.seeded(seed: store.nextSeed)) {
+                        anchor = nil; message = "A new patch of possibility."
+                    }
+                }.buttonStyle(GardenButtonStyle())
             } else {
                 Text("All 24 orchards are flourishing. Return for gold harvests or wander into a seeded garden.").font(.subheadline).multilineTextAlignment(.center)
             }
