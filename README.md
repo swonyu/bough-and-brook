@@ -1,23 +1,34 @@
 # Bough & Brook
 
-A native iPhone puzzle about growing a small orchard. Place two-square plots, connect trees to water and sunlight, and harvest when you reach the goal. Undo, hints, retries and every campaign level work offline.
+Grow an orchard on iPhone. Place two-square plots to connect trees to water and sunlight. Play 24 gardens across four chapters or enter a seed to repeat a layout.
+
+<p align="center">
+  <a href="docs/play.jpg"><img src="docs/play.jpg" width="280" alt="A dashed outline marks a sun and a tree beside three fruit trees. Rotate and Plant sit below the grid."></a><br>
+  <em>Garden 19 on the iPhone simulator. A hint shows where the next plot fits.</em>
+</p>
 
 ## Play
 
-The campaign contains 24 authored gardens in four chapters. Reach the harvest goal to unlock the next garden; keep growing for silver and gold. Seeded gardens offer repeatable variations from a numeric seed.
+Open [PocketOrchard.xcodeproj](PocketOrchard.xcodeproj) in Xcode. Run **PocketOrchard** on an iPhone simulator with iOS 17 or later.
 
-The current game, best harvests and preferences stay in app-private local storage. Starting a different unfinished garden asks for confirmation. A failed new-garden save keeps the current garden and next seed unchanged. Persistent warnings explain saving failures; conflicts with a newer save require reopening the app.
+Choose **Plant my first orchard**. Tap **Hint** and then **Plant**. The tree goes just right of the pond with the sun above it. Tap **Harvest 2 fruit** to unlock the next garden or **Undo** to take the plot back.
 
-Damaged originals are protected in up to eight distinct recovery copies before replacement. Repeated copies are deduplicated. If recovery storage is full or cannot be written, the original remains in place. The explicitly confirmed Reset all local progress action removes active progress and all recovery copies. Preference readback checks do not establish physical durability after power loss.
+If your placements differ from the [suggested route](PocketOrchard/Core/LevelCatalog.swift), **Hint** offers a restart. Choose **Keep my path** to continue with your own layout.
 
 ## Development
 
-- SwiftUI app, iOS 17 and later, iPhone layouts.
-- No account, backend, analytics, in-app purchase or live advertising SDK.
-- Optional cosmetic preview exists only in Debug behind its explicit development launch flag.
-- Existing bundle identifiers and save format are preserved.
-- Original source assets and vector garden artwork are retained.
+### Why a watered tree can score zero
 
-Run `swift test` on a Mac for the rules and application model, including save recovery and navigation after a failed write. Open [PocketOrchard.xcodeproj](PocketOrchard.xcodeproj) and choose the **PocketOrchard** scheme to play on an iPhone simulator.
+Water travels through connected trees, even ones in shade. Sunlight only reaches trees that share an edge with a sun. Diagonals count for neither.
 
-This is development source. Haptics, accessibility and performance on physical iPhones still need separate checks.
+Pause in [OrchardEngine.swift](PocketOrchard/Core/OrchardEngine.swift) after `harvest` builds `statuses`. A tree only scores when both `watered` and `sunlit` are true.
+
+Run `swift test --jobs 2` from the repository root with Swift 6 on macOS 13 or later. The [rules tests](Tests/PocketOrchardCoreTests/OrchardEngineTests.swift) include a shaded tree that carries water to a sunny one.
+
+## Local saves
+
+[OrchardStore](PocketOrchard/App/OrchardStore.swift) saves a new garden before switching boards. A failed write leaves the current garden and next seed unchanged. If another session changed the save, reopen the app.
+
+[GardenPersistence](PocketOrchard/Core/GardenPersistence.swift) keeps up to eight distinct damaged saves. If it can’t keep another copy, the original stays in place. Confirming **Reset all local progress** erases progress and recovery copies.
+
+The game uses original vector artwork and works offline without accounts, analytics, purchases or ads. The cosmetic preview requires a Debug launch flag. Haptics, accessibility and performance still need physical iPhone checks.
