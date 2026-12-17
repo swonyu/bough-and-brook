@@ -18,12 +18,6 @@ Damaged originals are protected in up to eight distinct recovery copies before r
 - Existing bundle identifiers and save format are preserved.
 - Original source assets and vector garden artwork are retained.
 
-Run the core and actual application-model tests on a Mac:
+Run `swift test` on a Mac for the rules and application model, including save recovery and navigation after a failed write. Open [PocketOrchard.xcodeproj](PocketOrchard.xcodeproj) and choose the **PocketOrchard** scheme to play on an iPhone simulator.
 
-```sh
-swift test --jobs 2
-```
-
-The host model target exercises real persistence and transition logic. UIKit feedback and rendered iPhone screens require native validation. Open `PocketOrchard.xcodeproj` and use the `PocketOrchard` scheme for iPhone testing. Coordinate shared build and simulator resources before native work, use isolated outputs, and preserve other developers' installations.
-
-This repository is a development candidate. Build success and host tests do not establish complete accessibility, physical-device performance, installation or store acceptance. Keep it private until the applicable release checks are complete.
+This is development source. Haptics, accessibility and performance on physical iPhones still need separate checks.
